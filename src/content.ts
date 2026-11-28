@@ -12,6 +12,8 @@ export type Project = {
   demo?: string
   // A page that runs the demo on its own, shown live in the book's frame and opened full size over it.
   demoEmbed?: string
+  // Shown in the frame while the live demo loads.
+  demoPoster?: string
   repo?: string
   image?: { src: string, width: number, height: number, alt: string }
   mediaNote?: string
@@ -83,6 +85,7 @@ export const projects: Project[] = [
     tech: 'TypeScript, Next.js, Node.js, PostgreSQL',
     demo: '/demos/atlas/',
     demoEmbed: '/demos/atlas/planner/',
+    demoPoster: '/images/pittsburgh-cover.webp',
     mediaNote: 'Project screenshot coming soon',
   },
   {

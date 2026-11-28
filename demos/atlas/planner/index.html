@@ -3,10 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Atlas | Hawaii Trip Planner</title>
+    <title>Atlas · A little less rush</title>
+    <meta name="description" content="Plan a trip, arrange your stops, and see the road ahead." />
+    <!-- Next renders the page straight into body; the React root stays out of its layout. -->
+    <style>#root { display: contents; }</style>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/demos/atlas.tsx"></script>
+    <script type="module" src="/src/demos/atlas/main.tsx"></script>
   </body>
 </html>

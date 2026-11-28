@@ -9,6 +9,7 @@ const PREVIEW_WIDTH = 1280
 export function DemoPreview({ project, version, onOpen }: { project: Project, version: number, onOpen: () => void }) {
   const frame = useRef<HTMLDivElement>(null)
   const [fit, setFit] = useState({ scale: 0, height: 0 })
+  const [loadedVersion, setLoadedVersion] = useState(-1)
 
   useLayoutEffect(() => {
     const element = frame.current
@@ -24,15 +25,18 @@ export function DemoPreview({ project, version, onOpen }: { project: Project, ve
   }, [])
 
   return (
-    <div className="demo-preview" ref={frame}>
-      {/* The live preview is decoration; the button below is the way in. */}
+    <div className="demo-preview" ref={frame}
+      style={project.demoPoster ? { backgroundImage: `url(${project.demoPoster})` } : undefined}>
+      {/* The live preview is decoration; the button below is the way in. Until it has loaded,
+          the poster shows in its place. */}
       <iframe
         key={version}
         src={project.demoEmbed}
         title=""
         aria-hidden="true"
         tabIndex={-1}
-        loading="lazy"
+        className={loadedVersion === version ? 'is-loaded' : undefined}
+        onLoad={() => setLoadedVersion(version)}
         style={{ width: PREVIEW_WIDTH, height: fit.height, transform: `scale(${fit.scale})` }}
       />
       <button type="button" className="demo-open" onClick={onOpen}>
