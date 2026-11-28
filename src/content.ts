@@ -82,7 +82,7 @@ export const projects: Project[] = [
     title: 'Atlas',
     dates: { start: { dateTime: '2026-08', label: 'Aug 2026' }, end: 'present' },
     description: 'A trip planner for putting together, mapping, and sharing itineraries. I built the web app and a routing system that finds the shortest path between stops, so people can see how a trip fits together.',
-    tech: 'TypeScript, Next.js, Node.js, PostgreSQL',
+    tech: 'TypeScript, Next.js, Leaflet, Node.js, Express, SQLite',
     demo: '/demos/atlas/',
     demoEmbed: '/demos/atlas/planner/',
     demoPoster: '/images/pittsburgh-cover.webp',
