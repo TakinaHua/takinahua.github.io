@@ -17,6 +17,8 @@ export type Project = {
   demoEmbed?: string
   // Shown in the frame while the live demo loads.
   demoPoster?: string
+  // A project that will not have a browser demo, so its book doesn't promise one.
+  noDemo?: boolean
   repo?: string
   image?: { src: string, width: number, height: number, alt: string }
   mediaNote?: string
@@ -99,6 +101,8 @@ export const projects: Project[] = [
     description: 'A Python game I built with a team. I worked on player movement, collision detection, and camera and keyboard controls to make the game feel more responsive.',
     tech: 'Python, OpenCV, cmu_graphics',
     repo: 'https://github.com/TakinaHua/Fire-and-Ice',
+    // A desktop Python game with camera controls and borrowed sprites: shown by its picture only.
+    noDemo: true,
     image: {
       src: fireAndIcePicture,
       width: 1156,

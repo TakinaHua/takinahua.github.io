@@ -40,7 +40,7 @@ function ProjectBook({ project }: { project: Project }) {
         <div className="book-actions">
           {project.demoEmbed
             ? <button type="button" className="book-action" onClick={() => setDemoOpen(true)}>Try the demo <span aria-hidden="true">→</span></button>
-            : <ActionSlot href={project.demo} label="Try the demo" />}
+            : !project.noDemo && <ActionSlot href={project.demo} label="Try the demo" />}
           <ActionSlot href={project.repo} label="View on GitHub" external />
         </div>
       </div>
