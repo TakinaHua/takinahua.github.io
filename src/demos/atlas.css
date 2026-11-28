@@ -5,7 +5,7 @@
 }
 
 /* The demo on its own page wears the project book's wood and parchment. */
-body:has(.atlas-embed) { background: #2a170e radial-gradient(ellipse at top, #4a2c1a, #2a170e 70%) fixed; color: #f3e4c4; }
+body:has(.atlas-embed) { min-height: 100svh; background: #2a170e radial-gradient(ellipse at top, #4a2c1a, #2a170e 70%) fixed; color: #f3e4c4; }
 .atlas-back { color: #f3e4c4; font: italic 700 17px / 1.2 Georgia, 'Times New Roman', serif; }
 .atlas-back:hover, .atlas-back:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: 4px; }
 .atlas-embed h1 { margin: 12px 0 18px; font: 700 clamp(28px, 5vw, 44px) / 1.15 Georgia, 'Times New Roman', serif; }

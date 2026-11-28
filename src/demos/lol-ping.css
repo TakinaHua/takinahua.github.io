@@ -4,8 +4,13 @@
   padding: 32px 0 48px;
 }
 
-.demo-back { color: #bed3f0; }
-.demo h1 { margin: 18px 0 8px; font-size: clamp(32px, 7vw, 56px); line-height: 1.1; }
+/* On its own page the demo leads back to the project book, in the book's serif. */
+.demo-back { color: #f3e4c4; font: italic 700 17px / 1.2 Georgia, 'Times New Roman', serif; }
+.demo-back:hover, .demo-back:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: 4px; }
+.demo h1 { margin: 18px 0 8px; font: 700 clamp(32px, 7vw, 56px) / 1.1 Georgia, 'Times New Roman', serif; }
+body:has(.demo:not(.is-embedded)) { min-height: 100svh; background: #2a170e radial-gradient(ellipse at top, #4a2c1a, #2a170e 70%) fixed; }
+/* Inside the book's demo window there is no heading, so the field starts near the top. */
+.demo.is-embedded { padding-top: 16px; }
 .demo p { color: #b6c6dc; }
 
 .ping-arena {

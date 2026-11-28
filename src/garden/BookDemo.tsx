@@ -27,9 +27,10 @@ export function DemoPreview({ project, version, onOpen }: { project: Project, ve
   return (
     <div className="demo-preview" ref={frame}
       style={project.demoPoster ? { backgroundImage: `url(${project.demoPoster})` } : undefined}>
-      {/* The live preview is decoration; the button below is the way in. Until it has loaded,
-          the poster shows in its place. */}
-      <iframe
+      {/* A project's own picture stands in for the demo when it has one; otherwise the demo runs
+          live. Either is decoration: the button below is the way in. Until the live demo has
+          loaded, the poster shows in its place. */}
+      {project.image ? <img src={project.image.src} width={project.image.width} height={project.image.height} alt={project.image.alt} /> : <iframe
         key={version}
         src={project.demoEmbed}
         title=""
@@ -38,7 +39,7 @@ export function DemoPreview({ project, version, onOpen }: { project: Project, ve
         className={loadedVersion === version ? 'is-loaded' : undefined}
         onLoad={() => setLoadedVersion(version)}
         style={{ width: PREVIEW_WIDTH, height: fit.height, transform: `scale(${fit.scale})` }}
-      />
+      />}
       <button type="button" className="demo-open" onClick={onOpen}>
         <span>Open the demo</span>
       </button>

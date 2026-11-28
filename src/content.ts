@@ -105,6 +105,7 @@ export const projects: Project[] = [
     description: 'I built a macOS menu bar app inspired by the League of Legends ping wheel. Hold a keyboard shortcut and move your cursor to place a directional ping anywhere on your desktop.',
     tech: 'Swift, AppKit, macOS',
     demo: '/demos/lol-ping/',
+    demoEmbed: '/demos/lol-ping/',
     repo: 'https://github.com/TakinaHua/lol-ping-mac',
     image: {
       src: '/images/lol-ping-preview.png',
