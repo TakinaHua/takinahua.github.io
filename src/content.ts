@@ -1,5 +1,8 @@
 // Shared portfolio content, rendered both by the garden panels and the long-form sections.
 
+// Fire and Ice's book picture, painted by Codex (garden/ui/project/REQUEST.md).
+import fireAndIcePicture from '../garden/ui/project/fire-and-ice.webp'
+
 export type DateMark = { dateTime: string, label: string }
 export type DateRange = { start: DateMark, end: DateMark | 'present' }
 
@@ -96,7 +99,12 @@ export const projects: Project[] = [
     description: 'A Python game I built with a team. I worked on player movement, collision detection, and camera and keyboard controls to make the game feel more responsive.',
     tech: 'Python, OpenCV, cmu_graphics',
     repo: 'https://github.com/TakinaHua/Fire-and-Ice',
-    mediaNote: 'Gameplay preview coming soon',
+    image: {
+      src: fireAndIcePicture,
+      width: 1156,
+      height: 636,
+      alt: 'Painting of snowy ice mountains and a glowing volcano, with floating stone platforms stepping across the smoke between them.',
+    },
   },
   {
     id: 'lol-ping',
