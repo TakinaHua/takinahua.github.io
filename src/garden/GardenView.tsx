@@ -8,6 +8,7 @@ import type { Route } from '../router'
 import { albumArt, experienceArt, postcardArt, projectBookArt } from './icons'
 import { bookBack } from './scenes'
 import NoticeboardMotion from './NoticeboardMotion'
+import { DemoPreview, DemoWindow } from './BookDemo'
 import gardenSign from '../../garden/ui/experience/garden-sign.png'
 
 type ViewRoute = Exclude<Route, { view: 'garden' }>
@@ -25,6 +26,11 @@ function ActionSlot({ href, label, external }: { href?: string, label: string, e
 // The project's own book, taken down from the shelf (garden/ui/project): its words on the left
 // page, its picture in the brass-cornered frame on the right.
 function ProjectBook({ project }: { project: Project }) {
+  const [demoOpen, setDemoOpen] = useState(false)
+  // Each time the demo window closes, the preview reloads to show what the visitor changed.
+  const [demoVersion, setDemoVersion] = useState(0)
+  const closeDemo = () => { setDemoOpen(false); setDemoVersion(version => version + 1) }
+
   return (
     <article className="project-book">
       <div className="book-page book-text">
@@ -32,15 +38,20 @@ function ProjectBook({ project }: { project: Project }) {
         <p className="book-description">{project.description}</p>
         <p className="book-tech">{project.tech}</p>
         <div className="book-actions">
-          <ActionSlot href={project.demo} label="Try the demo" />
+          {project.demoEmbed
+            ? <button type="button" className="book-action" onClick={() => setDemoOpen(true)}>Try the demo <span aria-hidden="true">→</span></button>
+            : <ActionSlot href={project.demo} label="Try the demo" />}
           <ActionSlot href={project.repo} label="View on GitHub" external />
         </div>
       </div>
-      <div className="book-picture">
-        {project.image
+      <div className={project.demoEmbed ? 'book-picture has-demo' : 'book-picture'}>
+        {project.demoEmbed
+          ? <DemoPreview project={project} version={demoVersion} onOpen={() => setDemoOpen(true)} />
+          : project.image
           ? <img src={project.image.src} width={project.image.width} height={project.image.height} alt={project.image.alt} />
           : <p className="picture-placeholder">{project.mediaNote ?? 'Picture coming soon'}</p>}
       </div>
+      {demoOpen && <DemoWindow project={project} onClose={closeDemo} />}
     </article>
   )
 }
@@ -228,7 +239,8 @@ export default function GardenView({ route }: { route: ViewRoute }) {
   useEffect(() => {
     if (!view) return
     const backHref = view.back.href
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') navigate(backHref) }
+    // An open demo window takes Escape for itself.
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape' && !document.querySelector('dialog[open]')) navigate(backHref) }
     addEventListener('keydown', onKey)
     return () => removeEventListener('keydown', onKey)
   }, [view])

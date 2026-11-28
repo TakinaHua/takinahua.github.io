@@ -456,6 +456,45 @@ a.book-action:hover, .garden a.book-action:focus-visible { outline: none; text-d
 .book-picture { position: absolute; top: 31.5%; left: 53.9%; display: grid; place-items: center; width: 37.6%; height: 31%; }
 .book-picture img { width: 100%; height: 100%; object-fit: cover; clip-path: polygon(8% 0, 92% 0, 100% 15%, 100% 85%, 92% 100%, 8% 100%, 0 85%, 0 15%); }
 .view .project-book .picture-placeholder { margin: 0; padding: 0 12%; color: #7a5a40; font-style: italic; text-align: center; }
+button.book-action { padding: 0; border: 0; background: none; cursor: pointer; }
+button.book-action:hover, .garden button.book-action:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: 4px; }
+
+/* A demo runs live in the frame, laid out at desktop width and scaled down to fit; the corners
+   are cut like a picture's. The whole frame is a button that opens it full size. */
+.book-picture.has-demo { display: block; }
+.demo-preview { position: relative; width: 100%; height: 100%; overflow: hidden; clip-path: polygon(8% 0, 92% 0, 100% 15%, 100% 85%, 92% 100%, 8% 100%, 0 85%, 0 15%); background: #f4efe6; }
+.demo-preview iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+.demo-open { position: absolute; inset: 0; display: grid; place-items: end center; padding: 0 0 6%; border: 0; background: linear-gradient(transparent 55%, #2a170e99); cursor: pointer; }
+.demo-open span { padding: .25em .8em; border-radius: 2px; background: #f3e4c4; box-shadow: 0 1px 3px #0006; color: #8b2d2a; font: italic 700 max(14px, 1.4cqw) / 1.2 Georgia, 'Times New Roman', serif; transition: transform .15s ease; }
+.demo-open:hover span, .garden .demo-open:focus-visible span { transform: translateY(-2px); text-decoration: underline 2px; text-underline-offset: 3px; }
+.garden .demo-open:focus-visible { outline: 3px solid #f3e4c4; outline-offset: -6px; }
+
+/* The demo full size: a dark wooden window over the book, with a brass edge. */
+.demo-window {
+  width: min(1240px, calc(100vw - 32px));
+  max-width: none;
+  height: min(860px, calc(100svh - 32px));
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #c9a46a;
+  border-radius: 6px;
+  background: #2a170e;
+  box-shadow: 0 24px 60px #000a;
+}
+.demo-window[open] { display: flex; flex-direction: column; }
+.demo-window::backdrop { background: #120a06b3; }
+.demo-window-bar { display: flex; align-items: center; gap: 16px; padding: 8px 14px; color: #f3e4c4; font-family: Georgia, 'Times New Roman', serif; }
+.demo-window-back { padding: 4px 0; border: 0; background: none; color: #f3e4c4; cursor: pointer; font: italic 700 17px / 1.2 Georgia, 'Times New Roman', serif; }
+.demo-window-title { flex: 1; margin: 0; color: #d8c29a; font-size: 15px; text-align: center; }
+.demo-window-tab { color: #f3e4c4; font: italic 15px / 1.2 Georgia, 'Times New Roman', serif; text-decoration: none; }
+.demo-window-back:hover, .demo-window-back:focus-visible, .demo-window-tab:hover, .demo-window-tab:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: 4px; }
+.demo-window iframe { flex: 1; width: 100%; border: 0; border-top: 2px solid #c9a46a; background: #fff; }
+@media (max-width: 720px) {
+  .demo-window { width: 100vw; height: 100svh; border: 0; border-radius: 0; }
+  .demo-window-title { display: none; }
+  .demo-window-bar { justify-content: space-between; }
+}
 
 /* Phones: the book's left page fills the screen, with the ribbon in its corner; the words and
    the picture follow one under the other and scroll inside the page. */
@@ -466,6 +505,8 @@ a.book-action:hover, .garden a.book-action:focus-visible { outline: none; text-d
   .project-book .book-text, .book-picture { position: static; width: auto; height: auto; overflow: visible; }
   .book-picture { margin-top: 18px; }
   .book-picture img { height: auto; aspect-ratio: 16 / 9; clip-path: none; box-shadow: 0 0 0 3px #c9a46a; }
+  .demo-preview { height: auto; aspect-ratio: 16 / 9; clip-path: none; box-shadow: 0 0 0 3px #c9a46a; }
+  .demo-open span { font-size: 15px; }
 }
 
 /* Experience: the lantern-lit noticeboard from the concept sheet (garden/ui/experience,

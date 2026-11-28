@@ -10,6 +10,8 @@ export type Project = {
   description: string
   tech: string
   demo?: string
+  // A page that runs the demo on its own, shown live in the book's frame and opened full size over it.
+  demoEmbed?: string
   repo?: string
   image?: { src: string, width: number, height: number, alt: string }
   mediaNote?: string
@@ -80,6 +82,7 @@ export const projects: Project[] = [
     description: 'A trip planner for putting together, mapping, and sharing itineraries. I built the web app and a routing system that finds the shortest path between stops, so people can see how a trip fits together.',
     tech: 'TypeScript, Next.js, Node.js, PostgreSQL',
     demo: '/demos/atlas/',
+    demoEmbed: '/demos/atlas/planner/',
     mediaNote: 'Project screenshot coming soon',
   },
   {
