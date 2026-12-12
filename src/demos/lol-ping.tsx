@@ -15,6 +15,9 @@ const directions = [
   { label: 'Hold', icon: '■', color: '#b7c6f3' },
 ]
 
+// Inside the project book's demo window, the window's own bar names the demo and leads back.
+const embedded = window.self !== window.top
+
 const deadZone = 24
 const step = Math.PI / 4
 
@@ -98,9 +101,9 @@ export function Demo() {
   }
 
   return (
-    <main className="demo">
-      <a className="demo-back" href="/#lol-ping">← Back to portfolio</a>
-      <h1>LoL Ping Demo</h1>
+    <main className={embedded ? 'demo is-embedded' : 'demo'}>
+      {!embedded && <a className="demo-back" href="/projects/lol-ping">← Back to the book</a>}
+      {!embedded && <h1>LoL Ping Demo</h1>}
       <p id="instructions">Press and hold in the field, drag toward a direction, then release. Return to where you started to cancel.</p>
 
       <div

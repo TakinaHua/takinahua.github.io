@@ -1,5 +1,8 @@
 // Shared portfolio content, rendered both by the garden panels and the long-form sections.
 
+// Fire and Ice's book picture, painted by Codex (garden/ui/project/REQUEST.md).
+import fireAndIcePicture from '../garden/ui/project/fire-and-ice.webp'
+
 export type DateMark = { dateTime: string, label: string }
 export type DateRange = { start: DateMark, end: DateMark | 'present' }
 
@@ -10,6 +13,12 @@ export type Project = {
   description: string
   tech: string
   demo?: string
+  // A page that runs the demo on its own, shown live in the book's frame and opened full size over it.
+  demoEmbed?: string
+  // Shown in the frame while the live demo loads.
+  demoPoster?: string
+  // A project that will not have a browser demo, so its book doesn't promise one.
+  noDemo?: boolean
   repo?: string
   image?: { src: string, width: number, height: number, alt: string }
   mediaNote?: string
@@ -78,8 +87,10 @@ export const projects: Project[] = [
     title: 'Atlas',
     dates: { start: { dateTime: '2026-08', label: 'Aug 2026' }, end: 'present' },
     description: 'A trip planner for putting together, mapping, and sharing itineraries. I built the web app and a routing system that finds the shortest path between stops, so people can see how a trip fits together.',
-    tech: 'TypeScript, Next.js, Node.js, PostgreSQL',
+    tech: 'TypeScript, Next.js, Leaflet, Node.js, Express, SQLite',
     demo: '/demos/atlas/',
+    demoEmbed: '/demos/atlas/planner/',
+    demoPoster: '/images/pittsburgh-cover.webp',
     mediaNote: 'Project screenshot coming soon',
   },
   {
@@ -90,7 +101,14 @@ export const projects: Project[] = [
     description: 'A Python game I built with a team. I worked on player movement, collision detection, and camera and keyboard controls to make the game feel more responsive.',
     tech: 'Python, OpenCV, cmu_graphics',
     repo: 'https://github.com/TakinaHua/Fire-and-Ice',
-    mediaNote: 'Gameplay preview coming soon',
+    // A desktop Python game with camera controls and borrowed sprites: shown by its picture only.
+    noDemo: true,
+    image: {
+      src: fireAndIcePicture,
+      width: 1156,
+      height: 636,
+      alt: 'Painting of snowy ice mountains and a glowing volcano, with floating stone platforms stepping across the smoke between them.',
+    },
   },
   {
     id: 'lol-ping',
@@ -99,6 +117,7 @@ export const projects: Project[] = [
     description: 'I built a macOS menu bar app inspired by the League of Legends ping wheel. Hold a keyboard shortcut and move your cursor to place a directional ping anywhere on your desktop.',
     tech: 'Swift, AppKit, macOS',
     demo: '/demos/lol-ping/',
+    demoEmbed: '/demos/lol-ping/',
     repo: 'https://github.com/TakinaHua/lol-ping-mac',
     image: {
       src: '/images/lol-ping-preview.png',
