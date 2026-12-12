@@ -1,7 +1,7 @@
 // Shared portfolio content, rendered both by the garden panels and the long-form sections.
 
-// Fire and Ice's book picture, painted by Codex (garden/ui/project/REQUEST.md).
-import fireAndIcePicture from '../garden/ui/project/fire-and-ice.webp'
+// Fire and Ice's book picture: Level 1, cropped to the game from the team's gameplay recording.
+import fireAndIcePicture from '../garden/ui/project/fire-and-ice-gameplay.webp'
 // The team's recording of Fire and Ice being played, compressed for the web.
 import fireAndIceGameplay from '../garden/ui/project/fire-and-ice.mp4'
 
@@ -110,9 +110,9 @@ export const projects: Project[] = [
     demoVideo: fireAndIceGameplay,
     image: {
       src: fireAndIcePicture,
-      width: 1156,
-      height: 636,
-      alt: 'Painting of snowy ice mountains and a glowing volcano, with floating stone platforms stepping across the smoke between them.',
+      width: 958,
+      height: 691,
+      alt: 'Fire and Ice, Level 1: the red fire character and the blue ice character on stone ledges in a brick temple, with gems to collect and two exit doors.',
     },
   },
   {
