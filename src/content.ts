@@ -2,6 +2,8 @@
 
 // Fire and Ice's book picture, painted by Codex (garden/ui/project/REQUEST.md).
 import fireAndIcePicture from '../garden/ui/project/fire-and-ice.webp'
+// The team's recording of Fire and Ice being played, compressed for the web.
+import fireAndIceGameplay from '../garden/ui/project/fire-and-ice.mp4'
 
 export type DateMark = { dateTime: string, label: string }
 export type DateRange = { start: DateMark, end: DateMark | 'present' }
@@ -17,6 +19,9 @@ export type Project = {
   demoEmbed?: string
   // Shown in the frame while the live demo loads.
   demoPoster?: string
+  // A recording of the project in use, for one that can't run in the browser: the book's picture
+  // opens it in a window over the book.
+  demoVideo?: string
   // A project that will not have a browser demo, so its book doesn't promise one.
   noDemo?: boolean
   repo?: string
@@ -101,8 +106,8 @@ export const projects: Project[] = [
     description: 'A Python game I built with a team. I worked on player movement, collision detection, and camera and keyboard controls to make the game feel more responsive.',
     tech: 'Python, OpenCV, cmu_graphics',
     repo: 'https://github.com/TakinaHua/Fire-and-Ice',
-    // A desktop Python game with camera controls and borrowed sprites: shown by its picture only.
-    noDemo: true,
+    // A desktop Python game with camera controls, so its demo is the team's gameplay recording.
+    demoVideo: fireAndIceGameplay,
     image: {
       src: fireAndIcePicture,
       width: 1156,

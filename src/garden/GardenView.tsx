@@ -30,6 +30,7 @@ function ProjectBook({ project }: { project: Project }) {
   // Each time the demo window closes, the preview reloads to show what the visitor changed.
   const [demoVersion, setDemoVersion] = useState(0)
   const closeDemo = () => { setDemoOpen(false); setDemoVersion(version => version + 1) }
+  const hasDemo = Boolean(project.demoEmbed || project.demoVideo)
 
   return (
     <article className="project-book">
@@ -38,14 +39,14 @@ function ProjectBook({ project }: { project: Project }) {
         <p className="book-description">{project.description}</p>
         <p className="book-tech">{project.tech}</p>
         <div className="book-actions">
-          {project.demoEmbed
-            ? <button type="button" className="book-action" onClick={() => setDemoOpen(true)}>Try the demo <span aria-hidden="true">→</span></button>
+          {hasDemo
+            ? <button type="button" className="book-action" onClick={() => setDemoOpen(true)}>{project.demoVideo ? 'Watch the gameplay' : 'Try the demo'} <span aria-hidden="true">→</span></button>
             : !project.noDemo && <ActionSlot href={project.demo} label="Try the demo" />}
           <ActionSlot href={project.repo} label="View on GitHub" external />
         </div>
       </div>
-      <div className={project.demoEmbed ? 'book-picture has-demo' : 'book-picture'}>
-        {project.demoEmbed
+      <div className={hasDemo ? 'book-picture has-demo' : 'book-picture'}>
+        {hasDemo
           ? <DemoPreview project={project} version={demoVersion} onOpen={() => setDemoOpen(true)} />
           : project.image
           ? <img src={project.image.src} width={project.image.width} height={project.image.height} alt={project.image.alt} />
