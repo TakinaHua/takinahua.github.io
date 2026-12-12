@@ -41,14 +41,14 @@ export function DemoPreview({ project, version, onOpen }: { project: Project, ve
         style={{ width: PREVIEW_WIDTH, height: fit.height, transform: `scale(${fit.scale})` }}
       />}
       <button type="button" className="demo-open" onClick={onOpen}>
-        <span>Open the demo</span>
+        <span>{project.demoVideo ? 'Watch the gameplay' : 'Open the demo'}</span>
       </button>
     </div>
   )
 }
 
-// The demo full size, in a window over the book. "← Back to the book" or Escape closes it, also
-// while the demo itself has the keyboard (unless one of its own dialogs is open).
+// The demo full size, or its gameplay recording, in a window over the book. "← Back to the book" or
+// Escape closes it, also while the demo itself has the keyboard (unless one of its own dialogs is open).
 export function DemoWindow({ project, onClose }: { project: Project, onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
@@ -77,20 +77,22 @@ export function DemoWindow({ project, onClose }: { project: Project, onClose: ()
     <dialog
       ref={dialog}
       className="demo-window"
-      aria-label={`${project.title} demo`}
+      aria-label={`${project.title} ${project.demoVideo ? 'gameplay' : 'demo'}`}
       onCancel={event => { event.preventDefault(); onClose() }}
       onClick={event => { if (event.target === event.currentTarget) onClose() }}
     >
       <div className="demo-window-bar">
         <button type="button" className="demo-window-back" onClick={onClose} autoFocus>← Back to the book</button>
-        <p className="demo-window-title">{project.title} · demo</p>
-        {project.demo && (
+        <p className="demo-window-title">{project.title} · {project.demoVideo ? 'gameplay' : 'demo'}</p>
+        {project.demo && !project.demoVideo && (
           <a className="demo-window-tab" href={project.demo} target="_blank" rel="noreferrer">
             New tab <span aria-hidden="true">↗</span><span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         )}
       </div>
-      <iframe ref={frame} src={project.demoEmbed} title={`${project.title} demo`} onLoad={listenInside} />
+      {project.demoVideo
+        ? <video src={project.demoVideo} controls autoPlay playsInline preload="metadata" aria-label={`${project.title} gameplay`} />
+        : <iframe ref={frame} src={project.demoEmbed} title={`${project.title} demo`} onLoad={listenInside} />}
     </dialog>
   )
 }
